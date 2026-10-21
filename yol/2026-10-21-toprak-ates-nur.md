@@ -6,3 +6,5 @@
 - Karar (kullanıcı): fikir not edildi; fizik/matematik kesede, ekme kararı sonra.
 - Açık sorular: "biraz"ın nedeni; ilim doğrulama için mi, kendi faydası için mi; hayret mi, "çözdüm" hissi mi.
 - Usul kararı: uygulama kaydeder ve tek terazi sorusuyla anlık hissi alır; asıl tartı oturumda yapılır. Sonuç, kullanıcı isterse uygulamaya geri yazılır.
+- "Biraz"ın nedeni (kullanıcı): Bu tür fikirler aklı karıştırıp gerçek amaçtan (dünyayı iyileştirmek, İslam'ı yaymak; genel hatlarıyla) uzaklaştırır mı, üretkenliği engeller mi, vakit kaybettirir mi? Önemli olan: kibire dönüşmeden, Allah yolunda kullanılabilecek ilim olması.
+- Tartı: Şeytanın son basamaklarından biri, kişiyi daha faziletliden daha az faziletliyle meşgul etmektir (İbn Kayyim'in sayımında); kaygı yersiz değil. İşaretler (hüküm değil): sonrasında asıl işe enerji artıyor mu? Hayreti başkasıyla paylaşıp Allah'a yöneltebiliyor mu? Kolayca bırakabiliyor mu? Sinüs: ana mesai değil, hayret ve dinlenme evresinde dursun.
