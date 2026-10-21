@@ -4,4 +4,5 @@
 - Gözlem: İki hâtır aynı temada (yayılım); toprak = çekim = "ben" ile bu modeldeki "ben buyum" yayını örtüşüyor. Hüküm değil, desen.
 - Sınama yolu: Ters kare her izotrop yayılımda çıkar. Belirleyici soru, yaklaşmanın mekanizması. Le Sage modeli ve itirazları karşılaştırma için.
 - Tohum bağlantısı: fizik ve matematik adayının zemini güçleniyor; ekme kararı kullanıcının.
-- Açık sorular: Bu sende hayret mi uyandırıyor, "çözme" isteği mi? İlk hâtırdaki "biraz" hâlâ konuşulmadı.
+- Kullanıcı: Eskiden "çözmem lazım" isteği vardı, artık yok; şimdi hayret, matematiğin güzelliği ve sadeliği cezbediyor. "Allah müsaade ederse çözerim." (Ölçü 3: güvenli işaret.)
+- Açık soru: İlk hâtırdaki "biraz" hâlâ konuşulmadı.
