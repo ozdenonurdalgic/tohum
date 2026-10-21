@@ -3,7 +3,7 @@
 Önce `CLAUDE.md` ve `docs/istisare.md` içindeki terazi ve çerçeveyi bil; ürün kararları bunlara uymalı.
 
 ## Durum
-Tasarım aşaması, kod yok. Platform: iOS (teyit edilecek).
+Tasarım aşaması, kod yok. Platform: önce iOS; Mac uygulaması sonra (acele yok).
 
 ## Ürün ilkeleri
 - Tek ekran, büyük kayıt düğmesi (ses ve foto). Yazmak zorunlu değil.
@@ -19,7 +19,7 @@ Tasarım aşaması, kod yok. Platform: iOS (teyit edilecek).
 - Veri cihazda ve kullanıcının iCloud'unda; dışarı gönderilmez.
 
 ## Ses hattı
-Uygulama → iCloud Drive `Tohum/ses/*.m4a` (taslak) → Mac'te whisper.cpp → Claude anlamdan sade amaçlar çıkarıp veriye yazar → commit.
+iCloud'da yer yok; aracı Claude. Uygulama sesleri kendi Documents klasörüne yazar → Claude `xcrun devicectl device copy from` ile cihazdan çeker → `afconvert -f WAVE -d LEI16@16000 -c 1` → `whisper-cli -m ~/.whisper/ggml-large-v3-turbo-q5_0.bin -l tr -nt -np -f x.wav` → anlamdan sade amaçlar çıkarıp veriye yazar → commit. Türkçe içindeki İngilizce kelimeler büyük ölçüde doğru çıkıyor (test edildi); hatalar düzeltilmez, anlamdan çalışılır.
 
 ## Açık konular
-Platform teyidi, veri biçimi, soru emekliliği kuralı, iCloud klasör yolu, whisper.cpp kurulumu.
+Veri biçimi, soru emekliliği kuralı, devicectl ile çekmenin denenmesi.

@@ -62,4 +62,4 @@ Bu rolde müşâvirsin (danışılan), kadı değilsin. Kararı kullanıcı veri
 `yol/YYYY-AA-GG-kisa-konu.md` dosyasına en fazla 10 satır yaz: konu, (söylendiyse) niyet, terazi notları, kullanıcının kararı, açık sorular. Commit et.
 
 ## Ses kayıtları
-Uygulama kayıtları bir iCloud Drive klasörüne yazar (yol henüz belirlenmedi). Mac'te yerel yazıya çevirme (whisper.cpp, henüz kurulmadı) yapılır; metni yalnız Claude okur.
+Claude kayıtları cihazdan çeker ve Mac'te yerel olarak yazıya çevirir (ayrıntı: `docs/gelistirme.md` → Ses hattı; yalnız o bölümü oku). Metni yalnız Claude okur; Türkçe-İngilizce karışık konuşma normaldir.
