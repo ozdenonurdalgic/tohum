@@ -6,9 +6,9 @@
 İlk iskelet (0.1). Platform: önce iOS (com.ozden.tohum); Mac sonra. Telefona `bash derle.sh` (xcodegen + "Akşam"a yükleme). Ücretsiz profil en fazla 3 uygulama. Kod Bağ modül kurallarına uygun tutulur (Bundle.main yok, UserDefaults.standard yok) ki ileride TohumKit olabilsin.
 
 ## Kod
-- `Gorunum/AnaEkran`: tek ekran; ses düğmesi + kamera → (açılışta bir kez) terazi sorusu (hayır/biraz/evet/geç) → "Bugünlük bu kadar. Allah'a emanet." `Tema` renkleri logo ile aynı.
+- `Gorunum/AnaEkran`: tek ekran; ses düğmesi + kamera → "Bugünlük bu kadar. Allah'a emanet." Uygulamada soru yok (kullanıcı kararı, 2026-10-21): tartı istişare oturumunda. `Tema` renkleri logo ile aynı.
 - `Model/Defter`: `Documents/tohum/` altına `yyyyMMdd-HHmmss.m4a|jpg` ve `duraklar.jsonl` (Durak: zaman, tur, dosya, soru, cevap).
-- `Model/Kaydedici`: AAC 16 kHz mono. `Model/Terazi`: 3 niyet + 3 karar sorusu.
+- `Model/Kaydedici`: AAC 16 kHz mono. `Durak.soru/cevap` eski kayıtlar için duruyor.
 - `arac/cek.sh`: telefondan `gelen/`e çeker, yeni sesleri `gelen/*.txt` yapar (git'te değil).
 
 ## Ürün ilkeleri
@@ -28,4 +28,4 @@
 iCloud'da yer yok; aracı Claude. Uygulama sesleri kendi Documents klasörüne yazar → Claude `xcrun devicectl device copy from` ile cihazdan çeker → `afconvert -f WAVE -d LEI16@16000 -c 1` → `whisper-cli -m ~/.whisper/ggml-large-v3-turbo-q5_0.bin -l tr -nt -np -f x.wav` → anlamdan sade amaçlar çıkarıp veriye yazar → commit. Türkçe içindeki İngilizce kelimeler büyük ölçüde doğru çıkıyor (test edildi); hatalar düzeltilmez, anlamdan çalışılır.
 
 ## Açık konular
-Soru emekliliği kuralı; cek.sh ilk gerçek kayıtla denenmedi; uygulama simgesi (logo.svg → PNG).
+İstişare sonucunu uygulamada göstermek (kullanıcı isterse); cek.sh çalışıyor (2026-10-21); uygulama simgesi (logo.svg → PNG).

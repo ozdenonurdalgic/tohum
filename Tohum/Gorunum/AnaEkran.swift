@@ -1,20 +1,18 @@
 import SwiftUI
 
-/// Tek ekran: kaydet → (açılışta bir kez) bir soru → kapanış.
+/// Tek ekran: kaydet → kapanış. Tartı istişare oturumunda yapılır (docs/istisare.md).
 struct AnaEkran: View {
-    private enum Hal { case bekle, soru(Durak), kapanis }
+    private enum Hal { case bekle, kapanis }
 
     @State private var hal = Hal.bekle
     @State private var kaydedici = Kaydedici()
     @State private var kameraAcik = false
-    @State private var soruSoruldu = false   // her açılışta en fazla bir soru
 
     var body: some View {
         ZStack {
             Tema.zemin.ignoresSafeArea()
             switch hal {
             case .bekle: kayitGorunumu
-            case .soru(let d): soruGorunumu(d)
             case .kapanis: kapanisGorunumu
             }
         }
@@ -33,7 +31,7 @@ struct AnaEkran: View {
     }
 
     private var halAdi: Int {
-        switch hal { case .bekle: 0; case .soru: 1; case .kapanis: 2 }
+        hal == .bekle ? 0 : 1
     }
 
     private var kayitGorunumu: some View {
@@ -68,28 +66,6 @@ struct AnaEkran: View {
         }
     }
 
-    private func soruGorunumu(_ durak: Durak) -> some View {
-        VStack(spacing: 32) {
-            Spacer()
-            Text(durak.soru ?? "")
-                .font(.title3)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(Tema.yazi)
-                .padding(.horizontal, 32)
-            HStack(spacing: 16) {
-                ForEach(["hayır", "biraz", "evet"], id: \.self) { c in
-                    Button(c.capitalized) { cevapla(durak, c) }
-                        .buttonStyle(.bordered)
-                        .tint(Tema.filiz)
-                }
-            }
-            Button("Geç") { cevapla(durak, nil) }
-                .font(.footnote)
-                .foregroundStyle(Tema.soluk)
-            Spacer()
-        }
-    }
-
     private var kapanisGorunumu: some View {
         VStack(spacing: 12) {
             Spacer()
@@ -106,21 +82,7 @@ struct AnaEkran: View {
     }
 
     private func kaydedildi(_ durak: Durak) {
-        if soruSoruldu {
-            Defter.ekle(durak)
-            hal = .kapanis
-        } else {
-            soruSoruldu = true
-            var d = durak
-            d.soru = Terazi.rastgele
-            hal = .soru(d)
-        }
-    }
-
-    private func cevapla(_ durak: Durak, _ cevap: String?) {
-        var d = durak
-        d.cevap = cevap
-        Defter.ekle(d)
+        Defter.ekle(durak)
         hal = .kapanis
     }
 }
