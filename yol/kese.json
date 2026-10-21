@@ -1,0 +1,17 @@
+{"ogeler": [
+ {"id": "h-20261021-100829", "tur": "hatir", "baslik": "Toprak, ateş, nur", "konu": "kainat", "agirlik": "yan", "durum": "kesede", "tarih": "2026-10-21",
+  "bag": ["p-toprak", "t-yayilim"], "istisare": "2026-10-21-toprak-ates-nur.md",
+  "ayrinti": "Gece aranmadan geldi.\n- Topraktan yaratılış: çekim, nefis?\n- Ateş ve nur: yayılım?\n- Anlık terazi: şüpheli → **biraz** (asıl amaçtan uzaklaştırır mı?)"},
+ {"id": "h-20261021-102755", "tur": "hatir", "baslik": "Kimlik yayını", "konu": "kainat", "agirlik": "yan", "durum": "kesede", "tarih": "2026-10-21",
+  "bag": ["p-kimlik", "t-yayilim"], "istisare": "2026-10-21-kimlik-yayini.md",
+  "ayrinti": "Her nesne \"ben buyum\" diye yayın yapar; yayınlar çarpışır, yakınlık üyeliği artırır.\n- Anlık terazi: sadaka → **hayır**\n- Hâl: hayret, sadeliğin güzelliği"},
+ {"id": "t-yayilim", "tur": "tohum", "baslik": "Yayılımın matematiği", "konu": "ilim", "agirlik": "yan", "durum": "kesede", "tarih": "2026-10-21",
+  "bag": ["h-20261021-100829", "h-20261021-102755"],
+  "ayrinti": "Bu fikirlerin matematiğine bakmak.\n- Hayret evresinde; asıl işten almadığı sürece\n- İleride ana olabilir; Allah bilir"},
+ {"id": "p-toprak", "tur": "hipotez", "baslik": "Toprak, çekim, nefis", "konu": "kainat", "agirlik": "yan", "durum": "kesede", "tarih": "2026-10-21",
+  "bag": ["h-20261021-100829"], "istisare": "2026-10-21-toprak-ates-nur.md",
+  "ayrinti": "- Toprak ↔ çekim ↔ nefis\n- Ateş, nur ↔ yayılım; nur doğru gider, çarpınca sapar\n- Sınır: unsurdan üstünlük çıkmaz (A'râf 12)"},
+ {"id": "p-kimlik", "tur": "hipotez", "baslik": "Kimlik yayını, çekim", "konu": "kainat", "agirlik": "yan", "durum": "kesede", "tarih": "2026-10-21",
+  "bag": ["h-20261021-102755"], "istisare": "2026-10-21-kimlik-yayini.md",
+  "ayrinti": "- Ters kare her yayılımda çıkar (4πr²); ayırt edici değil\n- Asıl soru: çarpışma azalınca neden yaklaşma?\n- Karşılaştır: Le Sage (1748) ve itirazları"}
+]}

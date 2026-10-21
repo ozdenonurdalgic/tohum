@@ -180,7 +180,7 @@ enum Tema {
     static let yazi = renk(0x3A352E, 0xE8E2D6)
     static let soluk = renk(0x9A9284, 0x7D766A)
 
-    private static func renk(_ acik: UInt32, _ koyu: UInt32) -> Color {
+    static func renk(_ acik: UInt32, _ koyu: UInt32) -> Color {
         Color(UIColor { $0.userInterfaceStyle == .dark ? hex(koyu) : hex(acik) })
     }
 

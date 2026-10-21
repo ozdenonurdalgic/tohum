@@ -7,7 +7,8 @@
 
 ## Kod
 - `Gorunum/AnaEkran`: tek ekran. Mikrofon ya da kamera bir **hâtır** açar; birden çok ses/foto eklenir (üstte küçük sıra) → Kaydet ya da Vazgeç (yalnız kaydetmeden önce, onaylı). Kaydedilen hâtır silinmez. Ardından (açılışta bir kez) terazi sorusu: o anki his, hüküm değil; asıl tartı istişarede. Kapanış: "Yeni hâtır" · "Yol". `Tema` renkleri logo ile aynı.
-- `Gorunum/YolEkrani`: `Documents/tohum/yol/*.md` salt okunur; keseler (hatirlar, tohumlar, hipotezler) + tarihli istişareler. Sade markdown (#, ##, -, satır içi).
+- `Gorunum/YolEkrani`: salt okunur. Üstte üç simgeli sekme (damla · yaprak · elmas); satır = `KonuIsareti` (konu simgesi + renk; ana dolu, yan çerçeve; bırakılan soluk, ekilen filizli) + kısa başlık + tarih; dokununca ayrıntı, bağlı öğeler, İstişare (`MetinEkrani`, sade markdown). Yazıyı az tut.
+- `Model/Kese`: `yol/kese.json` modeli ve konu → simge/renk. Değerler `arac/kese_denetle.py` ile aynı tutulmalı.
 - `Model/Defter`: taslak `Documents/tohum/taslak/NN.m4a|jpg` (kapanırsa sürer) → `hatir/<yyyyMMdd-HHmmss>/`; `hatirlar.jsonl` (Hatir: zaman, id, parcalar, soru, cevap). İlk kayıt eski biçimde: kökte `20261021-100829.m4a` + `duraklar.jsonl`.
 - `Model/Kaydedici`: AAC 16 kHz mono. `Model/Terazi`: 3 niyet + 3 karar sorusu.
 - `arac/cek.sh`: telefondan `gelen/`e çeker, yeni sesleri (alt klasörler dahil) `.txt` yapar (git'te değil). `arac/gonder.sh`: `yol/` → telefon.
