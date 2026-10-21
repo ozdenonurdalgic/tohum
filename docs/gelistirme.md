@@ -16,7 +16,7 @@ Tasarım aşaması, kod yok. Platform: önce iOS; Mac uygulaması sonra (acele y
 - Yavaş katman değişikliği: bekletilir, gerekçe sorulur, onaylanır, eski sürüm saklanır.
 - Uhrevî/dünyevî ağırlık haftalık yumuşak dalga olarak gösterilebilir; uyarı yalnız uzun süre bir uçta takılınca.
 - Kullanıcı tarih koymaz; yalnız dış zorunlu tarih alanı.
-- Veri cihazda ve kullanıcının iCloud'unda; dışarı gönderilmez.
+- Veri cihazda; yalnız Claude Mac'e çeker, dışarı gönderilmez.
 
 ## Ses hattı
 iCloud'da yer yok; aracı Claude. Uygulama sesleri kendi Documents klasörüne yazar → Claude `xcrun devicectl device copy from` ile cihazdan çeker → `afconvert -f WAVE -d LEI16@16000 -c 1` → `whisper-cli -m ~/.whisper/ggml-large-v3-turbo-q5_0.bin -l tr -nt -np -f x.wav` → anlamdan sade amaçlar çıkarıp veriye yazar → commit. Türkçe içindeki İngilizce kelimeler büyük ölçüde doğru çıkıyor (test edildi); hatalar düzeltilmez, anlamdan çalışılır.
