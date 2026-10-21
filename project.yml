@@ -1,0 +1,28 @@
+name: Tohum
+options:
+  bundleIdPrefix: com.ozden
+  deploymentTarget: { iOS: "18.0" }
+settings:
+  base:
+    DEVELOPMENT_TEAM: VS255B42JB
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Tohum:
+    type: application
+    platform: iOS
+    sources: [Tohum]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ozden.tohum
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Tohum
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Kalbine geleni sesle kaydetmek için; kayıtlar yalnız telefonda kalır."
+        INFOPLIST_KEY_NSCameraUsageDescription: "Bir anı fotoğrafla kaydetmek için; fotoğraflar yalnız telefonda kalır."
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
