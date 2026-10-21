@@ -6,9 +6,9 @@
 İlk iskelet (0.1). Platform: önce iOS (com.ozden.tohum); Mac sonra. Telefona `bash derle.sh` (xcodegen + "Akşam"a yükleme). Ücretsiz profil en fazla 3 uygulama. Kod Bağ modül kurallarına uygun tutulur (Bundle.main yok, UserDefaults.standard yok) ki ileride TohumKit olabilsin.
 
 ## Kod
-- `Gorunum/AnaEkran`: tek ekran; ses düğmesi + kamera → "Bugünlük bu kadar. Allah'a emanet." Uygulamada soru yok (kullanıcı kararı, 2026-10-21): tartı istişare oturumunda. `Tema` renkleri logo ile aynı.
+- `Gorunum/AnaEkran`: tek ekran; ses düğmesi + kamera → (açılışta bir kez) terazi sorusu (hayır/biraz/evet/geç) → "Bugünlük bu kadar. Allah'a emanet." Soru o anki hissi yakalar, hüküm değildir; asıl tartı istişare oturumunda (kullanıcı kararı, 2026-10-21). `Tema` renkleri logo ile aynı.
 - `Model/Defter`: `Documents/tohum/` altına `yyyyMMdd-HHmmss.m4a|jpg` ve `duraklar.jsonl` (Durak: zaman, tur, dosya, soru, cevap).
-- `Model/Kaydedici`: AAC 16 kHz mono. `Durak.soru/cevap` eski kayıtlar için duruyor.
+- `Model/Kaydedici`: AAC 16 kHz mono. `Model/Terazi`: 3 niyet + 3 karar sorusu.
 - `arac/cek.sh`: telefondan `gelen/`e çeker, yeni sesleri `gelen/*.txt` yapar (git'te değil).
 
 ## Ürün ilkeleri
