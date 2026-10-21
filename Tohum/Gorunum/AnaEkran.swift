@@ -25,6 +25,15 @@ struct AnaEkran: View {
             }
         }
         .animation(.easeInOut(duration: 0.4), value: hal)
+        // Gizli kapı: sağ üst köşeye 3 sn basılı tutunca Yol açılır (kayıt gerekmeden).
+        .overlay(alignment: .topTrailing) {
+            Color.clear
+                .frame(width: 88, height: 88)
+                .contentShape(Rectangle())
+                .onLongPressGesture(minimumDuration: 3) { yolAcik = true }
+                .accessibilityLabel("Yol")
+        }
+        .sensoryFeedback(.selection, trigger: yolAcik)
         .fullScreenCover(isPresented: $kameraAcik) {
             Kamera { resim in
                 kameraAcik = false

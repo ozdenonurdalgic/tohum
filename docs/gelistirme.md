@@ -6,7 +6,7 @@
 İlk iskelet (0.1). Platform: önce iOS (com.ozden.tohum); Mac sonra. Telefona `bash derle.sh` (xcodegen + "Akşam"a yükleme). Ücretsiz profil en fazla 3 uygulama. Kod Bağ modül kurallarına uygun tutulur (Bundle.main yok, UserDefaults.standard yok) ki ileride TohumKit olabilsin.
 
 ## Kod
-- `Gorunum/AnaEkran`: tek ekran. Mikrofon ya da kamera bir **hâtır** açar; birden çok ses/foto eklenir (üstte küçük sıra) → Kaydet ya da Vazgeç (yalnız kaydetmeden önce, onaylı). Kaydedilen hâtır silinmez. Ardından (açılışta bir kez) terazi sorusu: o anki his, hüküm değil; asıl tartı istişarede. Kapanış: "Yeni hâtır" · "Yol". `Tema` renkleri logo ile aynı.
+- `Gorunum/AnaEkran`: tek ekran. Mikrofon ya da kamera bir **hâtır** açar; birden çok ses/foto eklenir (üstte küçük sıra) → Kaydet ya da Vazgeç (yalnız kaydetmeden önce, onaylı). Kaydedilen hâtır silinmez. Ardından (açılışta bir kez) terazi sorusu: o anki his, hüküm değil; asıl tartı istişarede. Kapanış: "Yeni hâtır" · "Yol". Gizli kapı: sağ üst köşeye 3 sn basılı tutmak Yol ekranını açar. `Tema` renkleri logo ile aynı.
 - `Gorunum/YolEkrani`: salt okunur. Üstte üç simgeli sekme (damla · yaprak · elmas); satır = `KonuIsareti` (konu simgesi + renk; ana dolu, yan çerçeve; bırakılan soluk, ekilen filizli) + kısa başlık + tarih; dokununca ayrıntı, bağlı öğeler, İstişare (`MetinEkrani`, sade markdown). Yazıyı az tut.
 - `Model/Kese`: `yol/kese.json` modeli ve konu → simge/renk. Değerler `arac/kese_denetle.py` ile aynı tutulmalı.
 - `Model/Defter`: taslak `Documents/tohum/taslak/NN.m4a|jpg` (kapanırsa sürer) → `hatir/<yyyyMMdd-HHmmss>/`; `hatirlar.jsonl` (Hatir: zaman, id, parcalar, soru, cevap). İlk kayıt eski biçimde: kökte `20261021-100829.m4a` + `duraklar.jsonl`.
