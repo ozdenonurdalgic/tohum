@@ -6,10 +6,11 @@
 İlk iskelet (0.1). Platform: önce iOS (com.ozden.tohum); Mac sonra. Telefona `bash derle.sh` (xcodegen + "Akşam"a yükleme). Ücretsiz profil en fazla 3 uygulama. Kod Bağ modül kurallarına uygun tutulur (Bundle.main yok, UserDefaults.standard yok) ki ileride TohumKit olabilsin.
 
 ## Kod
-- `Gorunum/AnaEkran`: tek ekran; ses düğmesi + kamera → (açılışta bir kez) terazi sorusu (hayır/biraz/evet/geç) → "Bugünlük bu kadar. Allah'a emanet." Soru o anki hissi yakalar, hüküm değildir; asıl tartı istişare oturumunda (kullanıcı kararı, 2026-10-21). `Tema` renkleri logo ile aynı.
-- `Model/Defter`: `Documents/tohum/` altına `yyyyMMdd-HHmmss.m4a|jpg` ve `duraklar.jsonl` (Durak: zaman, tur, dosya, soru, cevap).
+- `Gorunum/AnaEkran`: tek ekran. Mikrofon ya da kamera bir **hâtır** açar; birden çok ses/foto eklenir (üstte küçük sıra) → Kaydet ya da Vazgeç (yalnız kaydetmeden önce, onaylı). Kaydedilen hâtır silinmez. Ardından (açılışta bir kez) terazi sorusu: o anki his, hüküm değil; asıl tartı istişarede. Kapanış: "Yeni hâtır" · "Yol". `Tema` renkleri logo ile aynı.
+- `Gorunum/YolEkrani`: `Documents/tohum/yol/*.md` salt okunur; keseler (hatirlar, tohumlar, hipotezler) + tarihli istişareler. Sade markdown (#, ##, -, satır içi).
+- `Model/Defter`: taslak `Documents/tohum/taslak/NN.m4a|jpg` (kapanırsa sürer) → `hatir/<yyyyMMdd-HHmmss>/`; `hatirlar.jsonl` (Hatir: zaman, id, parcalar, soru, cevap). İlk kayıt eski biçimde: kökte `20261021-100829.m4a` + `duraklar.jsonl`.
 - `Model/Kaydedici`: AAC 16 kHz mono. `Model/Terazi`: 3 niyet + 3 karar sorusu.
-- `arac/cek.sh`: telefondan `gelen/`e çeker, yeni sesleri `gelen/*.txt` yapar (git'te değil).
+- `arac/cek.sh`: telefondan `gelen/`e çeker, yeni sesleri (alt klasörler dahil) `.txt` yapar (git'te değil). `arac/gonder.sh`: `yol/` → telefon.
 
 ## Ürün ilkeleri
 - Tek ekran, büyük kayıt düğmesi (ses ve foto). Yazmak zorunlu değil.
@@ -28,4 +29,4 @@
 iCloud'da yer yok; aracı Claude. Uygulama sesleri kendi Documents klasörüne yazar → Claude `xcrun devicectl device copy from` ile cihazdan çeker → `afconvert -f WAVE -d LEI16@16000 -c 1` → `whisper-cli -m ~/.whisper/ggml-large-v3-turbo-q5_0.bin -l tr -nt -np -f x.wav` → anlamdan sade amaçlar çıkarıp veriye yazar → commit. Türkçe içindeki İngilizce kelimeler büyük ölçüde doğru çıkıyor (test edildi); hatalar düzeltilmez, anlamdan çalışılır.
 
 ## Açık konular
-İstişare sonucunu uygulamada göstermek (kullanıcı isterse); cek.sh çalışıyor (2026-10-21); uygulama simgesi (logo.svg → PNG).
+"Bırakıldı" işareti (istişarede, yol/hatirlar.md'de); uygulama simgesi (logo.svg → PNG).

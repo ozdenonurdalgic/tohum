@@ -6,7 +6,7 @@ final class Kaydedici {
     private(set) var kayitta = false
     private var kayit: AVAudioRecorder?
 
-    func baslat() async {
+    func baslat(_ url: URL) async {
         guard await AVAudioApplication.requestRecordPermission() else { return }
         let oturum = AVAudioSession.sharedInstance()
         try? oturum.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
@@ -17,7 +17,7 @@ final class Kaydedici {
             AVSampleRateKey: 16000,
             AVNumberOfChannelsKey: 1,
         ]
-        kayit = try? AVAudioRecorder(url: Defter.yeniDosya(uzanti: "m4a"), settings: ayar)
+        kayit = try? AVAudioRecorder(url: url, settings: ayar)
         kayitta = kayit?.record() ?? false
     }
 

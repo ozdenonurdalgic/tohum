@@ -1,51 +1,53 @@
 import SwiftUI
 
-/// Tek ekran: kaydet → (açılışta bir kez) bir soru → kapanış.
+/// Tek ekran: hâtır aç (ses/foto, birden çok) → Kaydet → (açılışta bir kez) bir soru → kapanış.
 struct AnaEkran: View {
-    private enum Hal { case bekle, soru(Durak), kapanis }
+    private enum Hal: Equatable {
+        case kayit, soru(String), kapanis
+    }
 
-    @State private var hal = Hal.bekle
+    @State private var hal = Hal.kayit
+    @State private var parcalar = Defter.taslakParcalari
     @State private var kaydedici = Kaydedici()
     @State private var kameraAcik = false
+    @State private var vazgecSor = false
+    @State private var yolAcik = false
+    @State private var bekleyen: Hatir?
     @State private var soruSoruldu = false   // her açılışta en fazla bir soru
 
     var body: some View {
         ZStack {
             Tema.zemin.ignoresSafeArea()
             switch hal {
-            case .bekle: kayitGorunumu
-            case .soru(let d): soruGorunumu(d)
+            case .kayit: kayitGorunumu
+            case .soru(let s): soruGorunumu(s)
             case .kapanis: kapanisGorunumu
             }
         }
-        .animation(.easeInOut(duration: 0.4), value: halAdi)
+        .animation(.easeInOut(duration: 0.4), value: hal)
         .fullScreenCover(isPresented: $kameraAcik) {
             Kamera { resim in
                 kameraAcik = false
                 if let veri = resim?.jpegData(compressionQuality: 0.7) {
-                    let url = Defter.yeniDosya(uzanti: "jpg")
-                    try? veri.write(to: url)
-                    kaydedildi(Durak(zaman: .now, tur: "foto", dosya: url.lastPathComponent))
+                    try? veri.write(to: Defter.yeniParca(uzanti: "jpg"))
+                    parcalar = Defter.taslakParcalari
                 }
             }
             .ignoresSafeArea()
         }
-    }
-
-    private var halAdi: Int {
-        switch hal { case .bekle: 0; case .soru: 1; case .kapanis: 2 }
+        .sheet(isPresented: $yolAcik) { YolEkrani() }
     }
 
     private var kayitGorunumu: some View {
-        VStack(spacing: 40) {
+        VStack(spacing: 32) {
+            parcaSirasi.frame(height: 64)
             Spacer()
             Button {
                 if kaydedici.kayitta {
-                    if let url = kaydedici.bitir() {
-                        kaydedildi(Durak(zaman: .now, tur: "ses", dosya: url.lastPathComponent))
-                    }
+                    _ = kaydedici.bitir()
+                    parcalar = Defter.taslakParcalari
                 } else {
-                    Task { await kaydedici.baslat() }
+                    Task { await kaydedici.baslat(Defter.yeniParca(uzanti: "m4a")) }
                 }
             } label: {
                 Image(systemName: kaydedici.kayitta ? "stop.fill" : "mic.fill")
@@ -62,28 +64,67 @@ struct AnaEkran: View {
                     .foregroundStyle(Tema.filiz)
                     .frame(width: 64, height: 64)
             }
-            .accessibilityLabel("Fotoğrafla kaydet")
+            .accessibilityLabel("Fotoğraf ekle")
             .opacity(kaydedici.kayitta ? 0 : 1)
             Spacer()
+            if !parcalar.isEmpty && !kaydedici.kayitta {
+                VStack(spacing: 12) {
+                    Button("Kaydet") { kaydet() }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Tema.filiz)
+                    Button("Vazgeç") { vazgecSor = true }
+                        .font(.footnote)
+                        .foregroundStyle(Tema.soluk)
+                }
+                .confirmationDialog("Bu hâtır kaydedilmeden kapansın mı?", isPresented: $vazgecSor,
+                                    titleVisibility: .visible) {
+                    Button("Kaydetmeden kapat", role: .destructive) {
+                        Defter.vazgec()
+                        parcalar = []
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 24)
+    }
+
+    /// Hâtıra eklenenler: ses için dalga simgesi, foto için küçük resim.
+    private var parcaSirasi: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(parcalar, id: \.self) { p in
+                    Group {
+                        if p.hasSuffix(".jpg"), let r = UIImage(contentsOfFile: Defter.taslak.appendingPathComponent(p).path) {
+                            Image(uiImage: r).resizable().scaledToFill()
+                        } else {
+                            Image(systemName: "waveform").foregroundStyle(Tema.filiz)
+                        }
+                    }
+                    .frame(width: 56, height: 56)
+                    .background(Tema.filiz.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+            }
+            .padding(.horizontal, 24)
         }
     }
 
-    private func soruGorunumu(_ durak: Durak) -> some View {
+    private func soruGorunumu(_ soru: String) -> some View {
         VStack(spacing: 32) {
             Spacer()
-            Text(durak.soru ?? "")
+            Text(soru)
                 .font(.title3)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Tema.yazi)
                 .padding(.horizontal, 32)
             HStack(spacing: 16) {
                 ForEach(["hayır", "biraz", "evet"], id: \.self) { c in
-                    Button(c.capitalized) { cevapla(durak, c) }
+                    Button(c.capitalized) { cevapla(soru, c) }
                         .buttonStyle(.bordered)
                         .tint(Tema.filiz)
                 }
             }
-            Button("Geç") { cevapla(durak, nil) }
+            Button("Geç") { cevapla(soru, nil) }
                 .font(.footnote)
                 .foregroundStyle(Tema.soluk)
             Spacer()
@@ -96,31 +137,38 @@ struct AnaEkran: View {
             Text("Bugünlük bu kadar.")
             Text("Allah'a emanet.")
             Spacer()
-            Button("Yeni kayıt") { hal = .bekle }
-                .font(.footnote)
-                .foregroundStyle(Tema.soluk)
-                .padding(.bottom, 24)
+            HStack(spacing: 32) {
+                Button("Yeni hâtır") { hal = .kayit }
+                Button("Yol") { yolAcik = true }
+            }
+            .font(.footnote)
+            .foregroundStyle(Tema.soluk)
+            .padding(.bottom, 24)
         }
         .font(.title3)
         .foregroundStyle(Tema.yazi)
     }
 
-    private func kaydedildi(_ durak: Durak) {
+    private func kaydet() {
+        guard let h = Defter.kaydet() else { return }
+        parcalar = []
         if soruSoruldu {
-            Defter.ekle(durak)
+            Defter.ekle(h)
             hal = .kapanis
         } else {
             soruSoruldu = true
-            var d = durak
-            d.soru = Terazi.rastgele
-            hal = .soru(d)
+            bekleyen = h
+            hal = .soru(Terazi.rastgele)
         }
     }
 
-    private func cevapla(_ durak: Durak, _ cevap: String?) {
-        var d = durak
-        d.cevap = cevap
-        Defter.ekle(d)
+    private func cevapla(_ soru: String, _ cevap: String?) {
+        if var h = bekleyen {
+            h.soru = soru
+            h.cevap = cevap
+            Defter.ekle(h)
+        }
+        bekleyen = nil
         hal = .kapanis
     }
 }

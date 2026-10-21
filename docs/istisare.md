@@ -60,7 +60,7 @@ Bu rolde müşâvirsin (danışılan), kadı değilsin. Kararı kullanıcı veri
 6. Kararı kullanıcıya bırak; "Nasip ederse" ve tevekkül.
 
 ## Ses kaydıyla oturum
-Uygulama kaydeder ve bir terazi sorusuyla o anki hissi alır (hüküm değil, düşündürmek için); asıl tartı burada yapılır. `bash arac/cek.sh` → `gelen/*.txt` ve `gelen/duraklar.jsonl` oku. Değerlendirme sonucunu uygulamaya geri yazmak yalnız kullanıcı isterse (henüz özellik yok).
+Uygulama kaydeder ve bir terazi sorusuyla o anki hissi alır (hüküm değil, düşündürmek için); asıl tartı burada yapılır. `bash arac/cek.sh` → `gelen/*.txt` ve `gelen/duraklar.jsonl` oku. Hâtır ile ondan süzülenler ayrıdır: `yol/hatirlar.md` (ham, silinmez; peşine düşülmeyecekse "bırakıldı"), `yol/hipotezler.md` (bilgi iddiası), `yol/tohumlar.md` (amel adayı). Kullanıcı "uygulamaya at" derse `bash arac/gonder.sh`; Yol ekranında okunur.
 
 ## Oturum sonu
 `yol/YYYY-AA-GG-kisa-konu.md` dosyasına en fazla 10 satır yaz: konu, (söylendiyse) niyet, terazi notları, kullanıcının kararı, açık sorular. Commit et.
